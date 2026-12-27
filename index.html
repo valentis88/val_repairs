@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Bilingual landing page for a home repairs and renovation service in Limassol, in an editorial manifesto style with blueprint details. It opens on a full-screen monochrome work video, then services as a ruled specification grid, chapters THE ART, THE WORK, WHAT YOU SEE and WHAT WE ACTUALLY DO, the founder's story as a trainer of repair crews, a gallery of his work, prices, how to order and FAQ, in English and Ukrainian. Light grey concrete with graphite and terracotta.">
 <meta name="description" content="Home repairs and renovation in Limassol by a craftsman who trained repair crews. Send a photo and agree the price before the visit.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23E7E5E1'/%3E%3Ctext x='8' y='46' font-family='Arial' font-weight='900' font-size='38' fill='%2334373A'%3EV%3C/text%3E%3Cpath d='M44 14 L34 52' stroke='%23B5562E' stroke-width='7'/%3E%3C/svg%3E">
-<meta property="og:title" content="Val Repairs · Repairs & renovation in Limassol"><meta property="og:description" content="Home repairs in Limassol by a craftsman who trained repair crews. Send a photo, agree the price before the visit."><meta property="og:type" content="website"><meta property="og:image" content="media/poster-site-16x9.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Val Repairs · Repairs & renovation in Limassol"><meta property="og:description" content="Home repairs in Limassol by a craftsman who trained repair crews. Send a photo, agree the price before the visit."><meta property="og:type" content="website"><meta property="og:url" content="https://valentis88.github.io/val_repairs/"><meta property="og:image" content="https://valentis88.github.io/val_repairs/media/poster-site-16x9.jpg"><link rel="canonical" href="https://valentis88.github.io/val_repairs/"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Val Repairs","description":"Home repairs and renovation in Limassol","areaServed":{"@type":"City","name":"Limassol"},"founder":{"@type":"Person","name":"Valentyn"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800;900&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -86,8 +86,8 @@ section{padding-block:clamp(56px,8vw,112px)}
 .cell summary::after{content:"+";margin-left:auto;font-size:18px;color:var(--t)}
 .cell details[open] summary::after{content:"−"}
 .cell details p{font-size:14.5px;padding-bottom:4px}
-.cell.ph{background:linear-gradient(180deg,rgba(52,55,58,.3),rgba(52,55,58,.85)),url(media/m-plumbing.webp) center/cover;color:#E7E5E1;position:relative}
-.cell.ph h3{color:#fff}.cell.ph p,.cell.ph summary{color:#D9D6D0}.cell.ph .mono{color:#E59A76}.cell.ph details{border-top-color:#9C9890}
+.cell.ph,.cell.ph.req{background:linear-gradient(180deg,rgba(40,42,45,.72),rgba(40,42,45,.6) 45%,rgba(40,42,45,.9)),var(--ci) center/cover;color:#E7E5E1;position:relative}
+.cell.ph h3{color:#fff}.cell.ph p,.cell.ph summary{color:#D9D6D0}.cell.ph .mono{color:#F2B597}.cell.ph{text-shadow:0 1px 8px rgba(0,0,0,.35)}.cell.ph details{border-top-color:#9C9890}
 .cell .ill{position:absolute;top:22px;right:clamp(16px,1.8vw,24px);font:500 10px 'IBM Plex Mono';letter-spacing:.08em;color:#CFCBC4;opacity:.8}
 .cell.req{background:repeating-linear-gradient(135deg,rgba(181,86,46,.06) 0 10px,transparent 10px 20px)}
 .tag{align-self:flex-start;font:600 11.5px 'IBM Plex Mono';border:1.5px solid var(--t);color:var(--t);padding:3px 8px}
@@ -401,6 +401,8 @@ uk:{skip:'Перейти до змісту',nS:'Послуги',nW:'Робота
  units:{visit:'ЗА ВІЗИТ',job:'ЗА РОБОТУ',item:'ЗА ПРЕДМЕТ',room:'ЗА КІМНАТУ',half:'ЗА ПІВ ДНЯ',cab:'ЗА МОДУЛЬ'},from:'від'}
 };
 
+/* service card photos: file in media/ */
+const CI={'01 / MOUNT':['m-mount'],'02 / BUILD':['m-svc-kitchen'],'03 / FIX':['m-svc-door'],'04 / SEAL':['m-svc-plumbing'],'05 / FINISH':['m-svc-finish'],'06 / BUILD+':['m-svc-larger'],'07 / LIST':['m-svc-movein'],'08 / POWER':['m-power']};
 const S=[
  ['01 / MOUNT','Mounting & fittings','Монтаж і кріплення','Shelves, mirrors, rails, TV mounts.','Полиці, дзеркала, карнизи, ТБ.','Shelves, curtain rails, mirrors, pictures, blinds, hooks, wall cabinets and TV mounts.','Полиці, карнизи, дзеркала, картини, жалюзі, гачки, настінні шафки, кронштейни для ТБ.'],
  ['02 / BUILD','Furniture & kitchens','Меблі й кухні','Kitchen, wardrobe and furniture assembly.','Збирання кухонь, шаф і меблів.','Flat-pack kitchens assembled and fitted, wardrobes, beds, tables and chests; disassembly, loose fixings, hinges and drawer runners.','Збирання й монтаж кухонь, шафи, ліжка, столи, комоди; розбирання, підтягування кріплень, петлі й напрямні шухляд.'],
@@ -441,7 +443,7 @@ function render(){
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
  for(const k of ['h1','sH','aH','gH','wH','tH','pH','hH','fH','cH'])$(k).innerHTML=H(...t[k]);
  $('aImg').alt=t.aCap;
- $('spec').innerHTML=S.map(s=>`<article class="cell${s[7]?' req':''}${s[0]==='04 / SEAL'?' ph':''}">${s[0]==='04 / SEAL'?`<span class="ill">${u?'ІЛЮСТРАЦІЯ':'ILLUSTRATION'}</span>`:''}<span class="mono">${s[0]}</span><h3>${s[u?2:1]}</h3><p>${s[u?4:3]}</p>${s[7]?`<span class="tag">${t.req}</span>`:''}<details><summary>${t.more}</summary><p>${s[u?6:5]}</p></details></article>`).join('');
+ $('spec').innerHTML=S.map(s=>`<article class="cell${s[7]?' req':''}${CI[s[0]]?' ph':''}"${CI[s[0]]?` style="--ci:url(media/${CI[s[0]][0]}.webp)"`:''}><span class="mono">${s[0]}</span><h3>${s[u?2:1]}</h3><p>${s[u?4:3]}</p>${s[7]?`<span class="tag">${t.req}</span>`:''}<details><summary>${t.more}</summary><p>${s[u?6:5]}</p></details></article>`).join('');
  $('chapters').innerHTML=t.chapters.map((c,i)=>`<section class="ch${i%2?' flip':''}" id="${c[0]}"><div class="wrap"><figure class="media" style="margin:0"><img src="media/${c[4]}.webp" alt="" loading="lazy"><span class="slot mono">${c[5]}</span></figure><div><span class="mono k">${c[1]}</span><h2 class="H">${H(...c[2])}</h2><p class="b">${c[3]}</p></div></div></section>`).join('');
  $('path').innerHTML=t.path.map(p=>`<div class="${p[2]}"><b>${p[0]}</b>${p[1]}</div>`).join('');
  $('gal').innerHTML=G.map(g=>`<figure class="${g[3]}" style="grid-column:${g[1]};grid-row:${g[2]}"><img src="media/${g[0]}.webp" alt="" loading="lazy"></figure>`).join('');
